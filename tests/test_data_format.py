@@ -48,6 +48,28 @@ class DataFormat(unittest.TestCase):
                              header(os.path.join(ROOT, "women_business_items.csv")))
             self.assertIn("하위분류", header(os.path.join(tmp, "women_business_items.csv")))
 
+    def test_check_women_writes_each_item_code_once(self):
+        # 목록 API가 같은 상품코드를 두 번 주면 details.jsonl에도 그 코드 줄이 두 번 들어간다.
+        with tempfile.TemporaryDirectory() as tmp:
+            data = os.path.join(tmp, "data")
+            os.makedirs(data)
+            items = [{"itemUserCode": c, "itemName": "상품 " + c, "itemImage": "", "locgovNm": "경상남도 산청군", "salePrice": 10000, "rnd": r}
+                     for c, r in [("G1", 1), ("G2", 2), ("G1", 3)]]
+            detail = lambda c: {"code": c, "businessNumber": "111-11-11111", "companyName": "가", "groupName": "지역상품권", "categoryName": "지역사랑상품권"}
+            details = [detail("G1"), detail("G2"), detail("G1")]
+            cert = {"issuInstt": "기관", "validPdBeginDe": "20260101", "validPdEndDe": "20271231"}
+            json.dump(items, open(os.path.join(data, "items.json"), "w"), ensure_ascii=False)
+            open(os.path.join(data, "details.jsonl"), "w").write("\n".join(json.dumps(d, ensure_ascii=False) for d in details))
+            json.dump({"1111111111": [cert]}, open(os.path.join(data, "women_cache.json"), "w"))
+            for _ in range(2):  # 다음 실행에도 중복 없이 만든다.
+                subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "check_women.py"), data],
+                               env={**os.environ, "DATA_GO_KR_KEY": "unused"}, check=True, capture_output=True)
+                real = json.load(open(os.path.join(tmp, "data.json")))
+                self.assertEqual([r["상품코드"] for r in real["rows"]], ["G1", "G2"])
+                self.assertEqual(real["meta"]["totalItems"], 2)
+                csv_rows = list(csv.DictReader(open(os.path.join(tmp, "women_business_items.csv"), encoding="utf-8-sig")))
+                self.assertEqual([r["상품코드"] for r in csv_rows], ["G1", "G2"])
+
 
 if __name__ == "__main__":
     unittest.main()

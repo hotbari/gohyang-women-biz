@@ -34,7 +34,8 @@ if not os.path.exists(list_path):
         page += 1
         time.sleep(0.5)
     json.dump(items, open(list_path, "w"), ensure_ascii=False)
-items = json.load(open(list_path))
+# 목록 API가 같은 상품코드를 두 번 주는 경우가 있어 코드당 한 건만 둔다(마지막 건).
+items = list({it["itemUserCode"]: it for it in json.load(open(list_path))}.values())
 
 det_path = os.path.join(OUT, "details.jsonl")
 done = set()

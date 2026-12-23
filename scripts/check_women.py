@@ -61,7 +61,7 @@ for n, b in enumerate(biznos[:LIMIT], 1):
 json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
 
 remaining = len(all_biznos - invalid - set(cache))
-rows = []
+rows = {}  # 같은 상품코드가 details에 여러 줄이면 마지막 줄 하나만 싣는다.
 for d in details:
     b = (d.get("businessNumber") or "").replace("-", "").strip()
     certs = cache.get(b) or []
@@ -69,7 +69,7 @@ for d in details:
         continue
     it = items[d["code"]]
     c = certs[0]
-    rows.append({
+    rows[d["code"]] = {
         # 고향사랑e음 상품명 일부는 &lt; 같은 HTML 기호로 와서 원래 문자로 바꿔 둔다.
         "상품코드": d["code"], "상품명": html.unescape(it["itemName"]), "지자체": it["locgovNm"],
         "분류": d.get("groupName"), "하위분류": d.get("categoryName"), "기부금액": it["salePrice"],
@@ -78,7 +78,8 @@ for d in details:
         "확인서유효만료": c.get("validPdEndDe"),
         "상품링크": f"https://ilovegohyang.go.kr/items/details.html?code={d['code']}",
         "이미지": f"https://ilovegohyang.go.kr{it['itemImage']}" if it.get("itemImage") else "",
-    })
+    }
+rows = list(rows.values())
 out = os.path.join(DATA, "women_business_items.csv")
 with open(out, "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["상품코드"])
