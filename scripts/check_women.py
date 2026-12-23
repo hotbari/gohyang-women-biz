@@ -2,7 +2,7 @@
 여성기업 판매자의 답례품만 CSV로 출력한다.
 사용: DATA_GO_KR_KEY=<디코딩 인증키> python3 -I check_women.py <data_dir> [최대조회건수]
 조회 결과는 <data_dir>/women_cache.json에 캐시되어, 일일 한도에 걸리면 다음 날 이어서 실행하면 된다."""
-import csv, json, os, ssl, sys, time, urllib.parse, urllib.request
+import csv, json, os, re, ssl, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 DATA = sys.argv[1]
@@ -17,8 +17,11 @@ details = [json.loads(l) for l in open(os.path.join(DATA, "details.jsonl"))]
 cache_path = os.path.join(DATA, "women_cache.json")
 cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
 
-biznos = sorted({d["businessNumber"].replace("-", "").strip()
-                 for d in details if d.get("businessNumber")} - set(cache))
+# 10자리 숫자가 아닌 사업자번호는 API가 거부하므로 조회 대상에서 뺀다.
+all_biznos = {d["businessNumber"].replace("-", "").strip() for d in details if d.get("businessNumber")}
+invalid = {b for b in all_biznos if not re.fullmatch(r"\d{10}", b)}
+biznos = sorted(all_biznos - invalid - set(cache))
+print("형식 오류 사업자번호(조회 제외)", len(invalid), flush=True)
 print("미조회 사업자번호", len(biznos), flush=True)
 
 
@@ -28,6 +31,9 @@ def query(bizno):
     with urllib.request.urlopen(f"{URL}?{q}", timeout=30, context=CTX) as r:
         root = ET.fromstring(r.read())
     code = root.findtext(".//resultCode")
+    # 확인서가 없는 업체는 코드 90 "매칭데이터가 존재하지 않습니다"로 온다(여성기업 아님).
+    if code == "90" and "매칭데이터가 존재하지 않습니다" in (root.findtext(".//resultMsg") or ""):
+        return []
     if code not in ("00", "0", None) or root.find(".//returnReasonCode") is not None:
         raise RuntimeError(ET.tostring(root, encoding="unicode")[:300])
     certs = [{c.tag: c.text for c in it} for it in root.iter("item")]
@@ -46,8 +52,7 @@ for n, b in enumerate(biznos[:LIMIT], 1):
     time.sleep(0.1)
 json.dump(cache, open(cache_path, "w"), ensure_ascii=False)
 
-remaining = len({d["businessNumber"].replace("-", "").strip()
-                 for d in details if d.get("businessNumber")} - set(cache))
+remaining = len(all_biznos - invalid - set(cache))
 rows = []
 for d in details:
     b = (d.get("businessNumber") or "").replace("-", "").strip()

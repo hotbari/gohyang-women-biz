@@ -28,7 +28,7 @@ class DataFormat(unittest.TestCase):
 
             # 결과는 data 폴더의 한 단계 위(저장소에서는 index.html과 같은 폴더)에 생긴다.
             real = json.load(open(os.path.join(tmp, "data.json")))
-            sample = json.load(open(os.path.join(ROOT, "data.json")))
+            sample = json.load(open(os.path.join(ROOT, "sample", "data.json")))
             self.assertEqual([r["상품코드"] for r in real["rows"]], ["G1", "G2"])
             self.assertEqual(list(real["rows"][0]), list(sample["rows"][0]))
             self.assertEqual(set(sample["meta"]) - set(real["meta"]), {"sample"})

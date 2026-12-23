@@ -2,7 +2,7 @@
 상품 정보는 실제지만 여성기업 여부는 확인되지 않았으므로 업체·확인서 정보는 명백한 가짜로 넣고 meta.sample을 true로 둔다.
 사용: python3 -I sample/make_sample.py <items.json>
 결과는 저장소 루트의 data.json, women_business_items.csv에 쓴다(실제 조회 결과가 나오면 check_women.py가 덮어씀)."""
-import csv, json, os, random, sys
+import csv, json, os, random, shutil, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 COUNT = 36
@@ -59,6 +59,8 @@ json.dump({
              "womenSellers": len({r["사업자등록번호"] for r in rows}), "sample": True},
     "rows": rows,
 }, open(os.path.join(ROOT, "data.json"), "w"), ensure_ascii=False)
+# 테스트가 비교할 예시 사본. 루트 data.json은 실제 조회 결과로 덮어써진다.
+shutil.copy(os.path.join(ROOT, "data.json"), os.path.join(ROOT, "sample", "data.json"))
 with open(os.path.join(ROOT, "women_business_items.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader(); w.writerows(rows)
