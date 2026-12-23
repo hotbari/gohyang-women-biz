@@ -28,8 +28,16 @@ print("미조회 사업자번호", len(biznos), flush=True)
 def query(bizno):
     q = urllib.parse.urlencode({"ServiceKey": KEY, "stdrDate": TODAY, "bsnmNo": bizno,
                                 "numOfRows": 10, "pageNo": 1})
-    with urllib.request.urlopen(f"{URL}?{q}", timeout=30, context=CTX) as r:
-        root = ET.fromstring(r.read())
+    # 네트워크 시간 초과 같은 일시 오류는 몇 번 다시 시도한다.
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(f"{URL}?{q}", timeout=30, context=CTX) as r:
+                root = ET.fromstring(r.read())
+            break
+        except OSError:
+            if i == 2:
+                raise
+            time.sleep(5 * (i + 1))
     code = root.findtext(".//resultCode")
     # 확인서가 없는 업체는 코드 90 "매칭데이터가 존재하지 않습니다"로 온다(여성기업 아님).
     if code == "90" and "매칭데이터가 존재하지 않습니다" in (root.findtext(".//resultMsg") or ""):
