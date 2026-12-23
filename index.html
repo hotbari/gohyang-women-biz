@@ -119,6 +119,35 @@ header p { margin: 0; color: var(--muted); max-width: 60ch; }
 .price small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
 .seller { font-size: 12px; color: var(--muted); margin: 0; padding-top: 8px; border-top: 1px solid var(--line); margin-top: auto; }
 .seller b { color: var(--fg); font-weight: 500; }
+.verified {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 3px 8px; min-height: 28px;
+  font: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+  border: 1px solid transparent; border-radius: 999px; cursor: pointer; text-align: left;
+}
+.verified:hover { border-color: var(--accent); }
+.verified svg { flex: none; }
+.info-link {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 0; font: inherit; font-size: 14px; font-weight: 600;
+  color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+}
+dialog {
+  width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 14px;
+}
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+.dlg { display: grid; gap: 16px; padding: 22px 22px 20px; }
+.dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.dlg h2 { font-size: 18px; margin: 0; line-height: 1.4; }
+.dlg h3 { font-size: 14px; margin: 0 0 6px; }
+.dlg p { margin: 0; font-size: 14px; color: var(--muted); }
+.dlg .close {
+  flex: none; width: 36px; height: 36px; font: inherit; font-size: 20px; line-height: 1; color: var(--muted);
+  background: none; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+}
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 0; padding: 14px 16px; background: var(--accent-soft); border-radius: 10px; font-size: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
 .buy {
   display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 10px;
   border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; font-size: 15px;
@@ -172,6 +201,7 @@ footer strong { color: var(--fg); font-weight: 600; }
       <p class="eyebrow">고향사랑기부제 답례품</p>
       <h1>여성기업이 만드는 고향사랑 답례품</h1>
       <p>고향사랑e음에 등록된 답례품 가운데, 판매 업체가 유효한 여성기업확인서를 가진 상품만 모았습니다. 업체의 사업자등록번호를 공공구매종합정보망 여성기업확인 정보와 대조해 골라냈습니다.</p>
+      <button class="info-link" type="button" id="info-open">공공데이터로 여성기업을 확인하는 방법</button>
     </header>
     <section class="how" aria-labelledby="how-title">
       <h2 id="how-title">답례품 받는 방법</h2>
@@ -209,6 +239,38 @@ footer strong { color: var(--fg); font-weight: 600; }
     <p>기부와 답례품 주문은 모두 고향사랑e음에서 이루어지며, 이 페이지는 상품을 찾아 보는 용도입니다.</p>
   </footer>
 </div>
+<dialog id="info" aria-labelledby="info-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="info-title">공공데이터로 확인한 여성기업</h2>
+      <button class="close" type="button" id="info-close" aria-label="닫기">×</button>
+    </div>
+    <section id="info-company" hidden>
+      <h3>이 업체의 확인 결과</h3>
+      <dl class="facts">
+        <dt>업체</dt><dd id="i-name"></dd>
+        <dt>사업자등록번호</dt><dd id="i-bizno"></dd>
+        <dt>발급기관</dt><dd id="i-inst"></dd>
+        <dt>확인서 유효기간</dt><dd id="i-period"></dd>
+        <dt>확인 기준일</dt><dd id="i-date"></dd>
+      </dl>
+    </section>
+    <section>
+      <h3>여성기업확인서란</h3>
+      <p>「여성기업지원에 관한 법률」에 따라 여성이 소유하고 경영하는 기업임을 확인해 주는 서류입니다. 지방중소벤처기업청 등 발급기관이 정한 유효기간 동안만 효력이 있습니다.</p>
+    </section>
+    <section>
+      <h3>이 서비스가 확인한 방법</h3>
+      <ol class="steps">
+        <li>고향사랑e음에 등록된 판매 업체의 사업자등록번호를 모읍니다.</li>
+        <li>공공데이터포털의 공공구매종합정보망 인증서 정보 제공 서비스(여성기업확인 상세조회)에 사업자등록번호와 기준일을 넣어 조회합니다.</li>
+        <li>기준일에 유효한 여성기업확인서가 있는 업체의 답례품만 목록에 올립니다.</li>
+      </ol>
+    </section>
+    <p>확인서가 기준일 뒤에 만료되거나 새로 발급되면 다음 조회 때 반영됩니다. 공공구매종합정보망에 확인서가 등록되지 않은 업체는 여성이 운영하더라도 목록에 없습니다.</p>
+    <p><a href="https://www.data.go.kr/data/15062581/openapi.do" target="_blank" rel="noopener">공공데이터포털에서 API 정보 보기 (새 탭)</a></p>
+  </div>
+</dialog>
 <script>
 const PAGE = 24;
 const fmt = n => Number(n).toLocaleString("ko-KR");
@@ -218,7 +280,21 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const title = s => String(s ?? "").replace(/^\s*\[[^\]]*\]\s*/, "").trim() || String(s ?? "");
 const $ = id => document.getElementById(id);
 const ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-let rows = [], list = [], shown = 0;
+const CHECK = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let rows = [], list = [], shown = 0, stdrDate = "";
+
+// 카드의 배지는 그 업체의 확인 결과와 함께, 머리말 링크는 확인 방법만 보여준다.
+function openInfo(r) {
+  $("info-company").hidden = !r;
+  if (r) {
+    $("i-name").textContent = r.업체명;
+    $("i-bizno").textContent = r.사업자등록번호;
+    $("i-inst").textContent = r.인증기관 || "정보 없음";
+    $("i-period").textContent = `${ymd(r.확인서유효시작)} ~ ${ymd(r.확인서유효만료)}`;
+    $("i-date").textContent = ymd(stdrDate);
+  }
+  $("info").showModal();
+}
 
 function card(r) {
   const img = r.이미지
@@ -230,7 +306,8 @@ function card(r) {
       <p class="place">${esc(r.지자체)}</p>
       <h3 class="name" title="${esc(r.상품명)}">${esc(title(r.상품명))}</h3>
       <p class="price">${fmt(r.기부금액)}원<small>기부</small></p>
-      <p class="seller"><b>${esc(r.업체명)}</b> · ${esc(r.사업자등록번호)}<br>여성기업확인서 ~${ymd(r.확인서유효만료)}${r.인증기관 ? ` (${esc(r.인증기관)})` : ""}</p>
+      <p class="seller"><b>${esc(r.업체명)}</b> · ${esc(r.사업자등록번호)}<br>여성기업확인서 ~${ymd(r.확인서유효만료)}${r.인증기관 ? ` (${esc(r.인증기관)})` : ""}<br>
+        <button class="verified" type="button" data-i="${r._i}" aria-haspopup="dialog">${CHECK}공공API 확인 정보</button></p>
       <a class="buy" href="${esc(r.상품링크)}" target="_blank" rel="noopener"
          aria-label="${esc(title(r.상품명))}, 고향사랑e음에서 기부하고 받기 (새 탭)">기부하고 받기${ARROW}</a>
     </div>
@@ -262,7 +339,9 @@ function render() {
 
 fetch("data.json").then(r => r.json()).then(d => {
   rows = d.rows;
+  rows.forEach((r, i) => r._i = i);
   const m = d.meta;
+  stdrDate = m.stdrDate;
   $("sample").hidden = !m.sample;
   $("s-items").textContent = fmt(rows.length);
   $("s-women").textContent = fmt(m.womenSellers);
@@ -280,6 +359,13 @@ fetch("data.json").then(r => r.json()).then(d => {
 });
 ["q", "sido", "group"].forEach(id => $(id).addEventListener("input", render));
 $("more").addEventListener("click", more);
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".verified");
+  if (b) openInfo(rows[b.dataset.i]);
+});
+$("info-open").addEventListener("click", () => openInfo(null));
+$("info-close").addEventListener("click", () => $("info").close());
+$("info").addEventListener("click", e => { if (e.target === $("info")) $("info").close(); });
 </script>
 </body>
 </html>
