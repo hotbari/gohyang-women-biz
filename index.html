@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@800&display=swap">
 <style>
-/* 레이아웃: 머리말과 구매 방법 + 요약 수치 4칸 + 필터 바 + 상품 카드 그리드(24개씩 더 보기) + 출처 */
+/* 레이아웃: 머리말과 구매 방법 + 여성기업확인 안내 3칸 + 요약 수치 4칸 + 필터 바 + 상품 카드 그리드(24개씩 더 보기) + 출처 */
 :root {
   --bg: #f4f5f3;
   --surface: #ffffff;
@@ -71,6 +71,20 @@ header p { margin: 0; color: var(--muted); max-width: 60ch; }
   background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px;
 }
 
+.notice { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+.notice h2 { font-size: 17px; margin: 0; line-height: 1.4; }
+.notice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.note { display: grid; gap: 8px; align-content: start; padding: 4px 22px; font-size: 14px; }
+.note:first-child { padding-left: 0; }
+.note:last-child { padding-right: 0; }
+.note + .note { border-left: 1px solid var(--line); }
+.note h3 { font-size: 14px; margin: 0; color: var(--accent); }
+.note p { margin: 0; }
+.note .sub { color: var(--muted); }
+.note ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; color: var(--muted); }
+.sources { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.sources a { margin-right: 12px; white-space: nowrap; }
+
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .stat { display: grid; gap: 2px; align-content: start; padding: 16px 20px; }
 .stat + .stat { border-left: 1px solid var(--line); }
@@ -126,10 +140,6 @@ header p { margin: 0; color: var(--muted); max-width: 60ch; }
 }
 .verified:hover { border-color: var(--accent); }
 .verified svg { flex: none; }
-.info-link {
-  justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 0; font: inherit; font-size: 14px; font-weight: 600;
-  color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
-}
 dialog {
   width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: auto;
   background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 14px;
@@ -147,7 +157,6 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 0; padding: 14px 16px; background: var(--accent-soft); border-radius: 10px; font-size: 14px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.steps { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
 .buy {
   display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 10px;
   border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; font-size: 15px;
@@ -169,12 +178,19 @@ footer strong { color: var(--fg); font-weight: 600; }
 
 @media (max-width: 860px) {
   .intro { grid-template-columns: minmax(0, 1fr); }
+  .notice-grid { grid-template-columns: minmax(0, 1fr); }
+  .note, .note:first-child, .note:last-child { padding: 14px 0; }
+  .note:first-child { padding-top: 0; }
+  .note:last-child { padding-bottom: 0; }
+  .note + .note { border-left: 0; border-top: 1px solid var(--line); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
   .wrap { padding-block: 28px 48px; gap: 24px; }
+  .notice { padding: 18px 16px; }
+  .sources a { white-space: normal; }
   .stat { padding: 14px 16px; }
   .stat b { font-size: 20px; }
   .filters .search { flex-basis: 100%; }
@@ -201,7 +217,6 @@ footer strong { color: var(--fg); font-weight: 600; }
       <p class="eyebrow">고향사랑기부제 답례품</p>
       <h1>여성기업이 만드는 고향사랑 답례품</h1>
       <p>고향사랑e음에 등록된 답례품 가운데, 판매 업체가 유효한 여성기업확인서를 가진 상품만 모았습니다. 업체의 사업자등록번호를 공공구매종합정보망 여성기업확인 정보와 대조해 골라냈습니다.</p>
-      <button class="info-link" type="button" id="info-open">공공데이터로 여성기업을 확인하는 방법</button>
     </header>
     <section class="how" aria-labelledby="how-title">
       <h2 id="how-title">답례품 받는 방법</h2>
@@ -211,6 +226,37 @@ footer strong { color: var(--fg); font-weight: 600; }
         <li>로그인 후 고향사랑e음에서 기부하면 답례품을 받습니다.</li>
       </ol>
     </section>
+  </section>
+
+  <section class="notice" aria-labelledby="notice-title">
+    <h2 id="notice-title">여성기업확인서와 이 서비스의 확인 방법</h2>
+    <div class="notice-grid">
+      <div class="note">
+        <h3>여성기업확인서란</h3>
+        <p>여성기업의 공공구매와 기타 여성기업 지원(우대)제도에 참여할 때, 여성이 소유하고 실질적으로 경영하는 여성기업임을 증명하는 확인서입니다.</p>
+        <p class="sub">공공구매종합정보망으로 신청하면 한국여성경제인협회가 접수와 서면·현장조사를 하고, 지방중소벤처기업청이 확인해 발급합니다. 유효기간은 3년입니다(시행령 제16조).</p>
+      </div>
+      <div class="note">
+        <h3>법 근거와 기준</h3>
+        <p>「여성기업지원에 관한 법률」 제2조제1호와 같은 법 시행령 제2조에 따라, 여성이 실질적으로 경영하면서 다음 중 하나에 해당하는 기업입니다.</p>
+        <ul>
+          <li>대표권 있는 임원으로 등기된 여성이 최대출자자인 상법상 회사</li>
+          <li>여성이 사업자등록을 한 개인사업자</li>
+          <li>조합원·출자좌수·이사의 과반이 여성이고 이사장이 여성인 협동조합</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>이 서비스의 확인 방법</h3>
+        <p>고향사랑e음 판매 업체의 사업자등록번호를 공공데이터포털 "공공구매종합정보망 인증서 정보 제공 서비스(여성기업확인 상세조회)"로 조회해, 기준일에 유효한 확인서가 있는 업체의 답례품만 싣습니다.</p>
+        <p class="sub">카드의 "공공API 확인 정보"를 누르면 업체별 발급기관과 유효기간을 볼 수 있습니다.</p>
+      </div>
+    </div>
+    <p class="sources">출처:
+      <a href="https://www.wbiz.or.kr/company/document.do" target="_blank" rel="noopener">한국여성경제인협회 여성기업확인서 안내</a>
+      <a href="https://www.law.go.kr/법령/여성기업지원에관한법률" target="_blank" rel="noopener">여성기업지원에 관한 법률</a>
+      <a href="https://www.law.go.kr/법령/여성기업지원에관한법률시행령" target="_blank" rel="noopener">같은 법 시행령</a>
+      <a href="https://www.data.go.kr/data/15062581/openapi.do" target="_blank" rel="noopener">공공데이터포털 API</a>
+    </p>
   </section>
 
   <section class="stats" aria-label="요약">
@@ -242,10 +288,10 @@ footer strong { color: var(--fg); font-weight: 600; }
 <dialog id="info" aria-labelledby="info-title">
   <div class="dlg">
     <div class="dlg-head">
-      <h2 id="info-title">공공데이터로 확인한 여성기업</h2>
+      <h2 id="info-title">공공API 확인 정보</h2>
       <button class="close" type="button" id="info-close" aria-label="닫기">×</button>
     </div>
-    <section id="info-company" hidden>
+    <section>
       <h3>이 업체의 확인 결과</h3>
       <dl class="facts">
         <dt>업체</dt><dd id="i-name"></dd>
@@ -255,19 +301,8 @@ footer strong { color: var(--fg); font-weight: 600; }
         <dt>확인 기준일</dt><dd id="i-date"></dd>
       </dl>
     </section>
-    <section>
-      <h3>여성기업확인서란</h3>
-      <p>「여성기업지원에 관한 법률」에 따라 여성이 소유하고 경영하는 기업임을 확인해 주는 서류입니다. 지방중소벤처기업청 등 발급기관이 정한 유효기간 동안만 효력이 있습니다.</p>
-    </section>
-    <section>
-      <h3>이 서비스가 확인한 방법</h3>
-      <ol class="steps">
-        <li>고향사랑e음에 등록된 판매 업체의 사업자등록번호를 모읍니다.</li>
-        <li>공공데이터포털의 공공구매종합정보망 인증서 정보 제공 서비스(여성기업확인 상세조회)에 사업자등록번호와 기준일을 넣어 조회합니다.</li>
-        <li>기준일에 유효한 여성기업확인서가 있는 업체의 답례품만 목록에 올립니다.</li>
-      </ol>
-    </section>
-    <p>확인서가 기준일 뒤에 만료되거나 새로 발급되면 다음 조회 때 반영됩니다. 공공구매종합정보망에 확인서가 등록되지 않은 업체는 여성이 운영하더라도 목록에 없습니다.</p>
+    <p>공공데이터포털의 공공구매종합정보망 인증서 정보 제공 서비스(여성기업확인 상세조회)에 이 업체의 사업자등록번호와 기준일을 넣어 조회한 결과입니다. 확인서가 기준일 뒤에 만료되거나 새로 발급되면 다음 조회 때 반영됩니다.</p>
+    <p>여성기업확인서는 여성이 소유하고 실질적으로 경영하는 여성기업임을 증명하는 확인서로(「여성기업지원에 관한 법률」 제2조제1호, 같은 법 시행령 제2조), 지방중소벤처기업청이 확인·발급하며 유효기간은 3년입니다(시행령 제16조).</p>
     <p><a href="https://www.data.go.kr/data/15062581/openapi.do" target="_blank" rel="noopener">공공데이터포털에서 API 정보 보기 (새 탭)</a></p>
   </div>
 </dialog>
@@ -283,16 +318,13 @@ const ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true
 const CHECK = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let rows = [], list = [], shown = 0, stdrDate = "";
 
-// 카드의 배지는 그 업체의 확인 결과와 함께, 머리말 링크는 확인 방법만 보여준다.
+// 카드의 배지는 그 업체의 확인 결과를 보여준다. 공통 설명은 첫 화면 안내 영역에 있다.
 function openInfo(r) {
-  $("info-company").hidden = !r;
-  if (r) {
-    $("i-name").textContent = r.업체명;
-    $("i-bizno").textContent = r.사업자등록번호;
-    $("i-inst").textContent = r.인증기관 || "정보 없음";
-    $("i-period").textContent = `${ymd(r.확인서유효시작)} ~ ${ymd(r.확인서유효만료)}`;
-    $("i-date").textContent = ymd(stdrDate);
-  }
+  $("i-name").textContent = r.업체명;
+  $("i-bizno").textContent = r.사업자등록번호;
+  $("i-inst").textContent = r.인증기관 || "정보 없음";
+  $("i-period").textContent = `${ymd(r.확인서유효시작)} ~ ${ymd(r.확인서유효만료)}`;
+  $("i-date").textContent = ymd(stdrDate);
   $("info").showModal();
 }
 
@@ -363,7 +395,6 @@ $("grid").addEventListener("click", e => {
   const b = e.target.closest(".verified");
   if (b) openInfo(rows[b.dataset.i]);
 });
-$("info-open").addEventListener("click", () => openInfo(null));
 $("info-close").addEventListener("click", () => $("info").close());
 $("info").addEventListener("click", e => { if (e.target === $("info")) $("info").close(); });
 </script>
