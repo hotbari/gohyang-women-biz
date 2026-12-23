@@ -2,7 +2,7 @@
 여성기업 판매자의 답례품만 CSV로 출력한다.
 사용: DATA_GO_KR_KEY=<디코딩 인증키> python3 -I check_women.py <data_dir> [최대조회건수]
 조회 결과는 <data_dir>/women_cache.json에 캐시되어, 일일 한도에 걸리면 다음 날 이어서 실행하면 된다."""
-import csv, json, os, re, ssl, sys, time, urllib.parse, urllib.request
+import csv, html, json, os, re, ssl, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 DATA = sys.argv[1]
@@ -70,8 +70,9 @@ for d in details:
     it = items[d["code"]]
     c = certs[0]
     rows.append({
-        "상품코드": d["code"], "상품명": it["itemName"], "지자체": it["locgovNm"],
-        "분류": d.get("groupName"), "기부금액": it["salePrice"],
+        # 고향사랑e음 상품명 일부는 &lt; 같은 HTML 기호로 와서 원래 문자로 바꿔 둔다.
+        "상품코드": d["code"], "상품명": html.unescape(it["itemName"]), "지자체": it["locgovNm"],
+        "분류": d.get("groupName"), "하위분류": d.get("categoryName"), "기부금액": it["salePrice"],
         "업체명": d.get("companyName"), "사업자등록번호": d.get("businessNumber"),
         "인증기관": c.get("issuInstt"), "확인서유효시작": c.get("validPdBeginDe"),
         "확인서유효만료": c.get("validPdEndDe"),
