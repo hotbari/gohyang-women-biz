@@ -460,11 +460,12 @@ function buildFilters() {
         <button class="tog" type="button" aria-expanded="false" aria-controls="subs-${i}" aria-label="${esc(g)} 하위 분류">${CHEVRON}</button></div>
       <ul class="subs" id="subs-${i}" hidden>${subs.filter(s => count[`${g}|${s}`])
         .map(s => `<li>${box(`data-sub="${esc(`${g}|${s}`)}"`, s, count[`${g}|${s}`])}</li>`).join("")}</ul>
-    </div>`).join(""));
+    </div>`).join("") +
+    `<p class="f-note">카테고리를 모두 해제하면 카테고리로 거르지 않고 전체를 보여줍니다.</p>`);
   $("f-point").insertAdjacentHTML("beforeend",
     `<label class="opt all"><input type="checkbox" data-all="point" checked><span>전체 선택</span></label>` +
     BANDS.map(([lo, hi], i) => box(`data-band="${i}"`, hi === Infinity ? `${fmt(lo)}P ~` : `${fmt(lo)}P ~ ${fmt(hi)}P`)).join("") +
-    `<p class="f-note">경계 금액(예: 10,000P)은 고향사랑e음처럼 양쪽 구간에 모두 듭니다.</p>`);
+    `<p class="f-note">경계 금액(예: 10,000P)은 고향사랑e음처럼 양쪽 구간에 모두 듭니다. 포인트를 모두 해제하면 포인트로 거르지 않고 전체를 보여줍니다.</p>`);
 }
 
 // 묶음 체크박스(전체 선택, 대분류)가 아래 체크박스의 상태를 보여주게 한다. 일부만 선택되면 indeterminate.
