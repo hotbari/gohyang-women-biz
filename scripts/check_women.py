@@ -63,13 +63,14 @@ for d in details:
         "인증기관": c.get("issuInstt"), "확인서유효시작": c.get("validPdBeginDe"),
         "확인서유효만료": c.get("validPdEndDe"),
         "상품링크": f"https://ilovegohyang.go.kr/items/details.html?code={d['code']}",
+        "이미지": f"https://ilovegohyang.go.kr{it['itemImage']}" if it.get("itemImage") else "",
     })
 out = os.path.join(DATA, "women_business_items.csv")
 with open(out, "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["상품코드"])
     w.writeheader(); w.writerows(rows)
 total_sellers = len(cache) + remaining
-site = os.path.join(DATA, "..", "site_out")
+site = os.path.join(DATA, "..")
 os.makedirs(site, exist_ok=True)
 json.dump({
     "meta": {"stdrDate": TODAY, "totalItems": len(items), "totalSellers": total_sellers,

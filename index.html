@@ -7,154 +7,279 @@
 <meta name="description" content="고향사랑e음 답례품 중 여성기업확인서를 보유한 업체의 상품 목록">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@800&display=swap">
 <style>
-/* 레이아웃: 좁은 단일 컬럼 머리말 + 요약 수치 한 줄 + 필터 바 + 가로 스크롤 표 */
+/* 레이아웃: 머리말과 구매 방법 + 요약 수치 4칸 + 필터 바 + 상품 카드 그리드(24개씩 더 보기) + 출처 */
 :root {
-  --bg: #fbfaf7;
+  --bg: #f4f5f3;
   --surface: #ffffff;
-  --fg: #23272b;
-  --muted: #646b70;
-  --line: #e3e1da;
-  --accent: #2f6b4f;
-  --accent-soft: #e4efe8;
+  --fg: #1b2124;
+  --muted: #5b6468;
+  --line: #dcdfdb;
+  --accent: #0d5c63;
+  --accent-fg: #ffffff;
+  --accent-hover: #0a4a50;
+  --accent-soft: #e1eeee;
+  --thumb: #e7e9e6;
+  --warn-bg: #ffe59a;
+  --warn-fg: #2e2300;
   --display: "Nanum Myeongjo", "AppleMyungjo", serif;
   --body: "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15181a; --surface: #1c2023; --fg: #e8e6e1; --muted: #9ba2a6;
-    --line: #30363a; --accent: #7fc4a0; --accent-soft: #1f3329; color-scheme: dark;
+    --bg: #111416; --surface: #1a1f22; --fg: #e9ebe8; --muted: #a0a9ad;
+    --line: #2e3539; --accent: #6cc3c4; --accent-fg: #062426; --accent-hover: #8fd5d5;
+    --accent-soft: #173033; --thumb: #232a2e; --warn-bg: #4a3b06; --warn-fg: #ffe9a8;
+    color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
-  font: 15px/1.6 var(--body); overflow-wrap: anywhere;
+  font: 15px/1.6 var(--body); overflow-wrap: anywhere; word-break: keep-all;
 }
 .wrap {
-  max-width: 1120px; margin: 0 auto;
+  max-width: 1200px; margin: 0 auto;
   padding-block: 40px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid; gap: 28px;
+  display: grid; gap: 32px;
 }
-header { display: grid; gap: 10px; max-width: 68ch; }
-.eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--accent); font-weight: 600; }
-h1 { font: 800 clamp(26px, 5vw, 38px)/1.25 var(--display); margin: 0; text-wrap: balance; }
-header p { margin: 0; color: var(--muted); }
-.stats { display: flex; flex-wrap: wrap; gap: 12px 36px; padding-block: 16px; border-block: 1px solid var(--line); }
-.stat { display: grid; gap: 2px; }
-.stat b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.sample {
+  background: var(--warn-bg); color: var(--warn-fg);
+  padding: 12px max(16px, env(safe-area-inset-left, 0px));
+  text-align: center; font-size: 14px; border-bottom: 1px solid color-mix(in srgb, var(--warn-fg) 25%, transparent);
+}
+.sample b { font-weight: 700; }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 48px; align-items: end; }
+header { display: grid; gap: 12px; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; color: var(--accent); font-weight: 600; margin: 0; }
+h1 { font: 800 clamp(28px, 5vw, 44px)/1.22 var(--display); margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 60ch; }
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+.how h2 { font-size: 15px; margin: 0 0 12px; }
+.how ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: step; }
+.how li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: baseline; counter-increment: step; font-size: 14px; }
+.how li::before {
+  content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px;
+}
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.stat { display: grid; gap: 2px; align-content: start; padding: 16px 20px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; }
 .stat span { font-size: 13px; color: var(--muted); }
-.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; width: 160px; max-width: 100%; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 8px; }
 .progress i { display: block; height: 100%; background: var(--accent); }
-.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-.filters label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.filters label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
 .filters input, .filters select {
   font: inherit; color: var(--fg); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; min-width: 0; height: 42px;
 }
-.filters input { width: 260px; max-width: 100%; }
-.filters .count { margin-left: auto; font-size: 14px; color: var(--muted); }
-a { color: var(--accent); }
-a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.btn { font-size: 14px; text-decoration: none; border: 1px solid var(--accent); padding: 7px 12px; border-radius: 6px; }
-.table-box { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; background: var(--bg); position: sticky; top: 0; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-td .sub { display: block; font-size: 12px; color: var(--muted); }
-.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-.empty { padding: 40px 16px; text-align: center; color: var(--muted); }
-footer { font-size: 13px; color: var(--muted); display: grid; gap: 6px; max-width: 80ch; }
+.filters .search { flex: 1 1 280px; }
+.filters .search input { width: 100%; }
+.filters select { width: 180px; max-width: 100%; }
+.csv {
+  display: inline-flex; align-items: center; height: 42px; padding: 0 14px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font-size: 14px; font-weight: 500;
+}
+.csv:hover { border-color: var(--accent); color: var(--accent); }
+.count { width: 100%; margin: 0; font-size: 14px; color: var(--muted); }
+.count b { color: var(--fg); font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.card {
+  display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.thumb { aspect-ratio: 1 / 1; background: var(--thumb); position: relative; overflow: hidden; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.none { display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+.thumb.none::after { content: "이미지 없음"; }
+.chip {
+  position: absolute; left: 10px; top: 10px; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line);
+}
+.body { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px; flex: 1; }
+.place { font-size: 12px; color: var(--muted); margin: 0; }
+.name {
+  font-size: 15px; font-weight: 600; line-height: 1.45; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.price { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 0; }
+.price small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.seller { font-size: 12px; color: var(--muted); margin: 0; padding-top: 8px; border-top: 1px solid var(--line); margin-top: auto; }
+.seller b { color: var(--fg); font-weight: 500; }
+.buy {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin-top: 10px;
+  border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; font-size: 15px;
+  transition: background-color .15s;
+}
+.buy:hover { background: var(--accent-hover); }
+.buy svg { flex: none; }
+.empty { padding: 48px 16px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+.more-box { display: flex; justify-content: center; }
+.more {
+  font: inherit; font-weight: 600; color: var(--accent); background: var(--surface);
+  border: 1px solid var(--accent); border-radius: 8px; padding: 10px 28px; min-height: 44px; cursor: pointer;
+}
+.more:hover { background: var(--accent-soft); }
+
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 8px; max-width: 80ch; padding-top: 24px; border-top: 1px solid var(--line); }
 footer p { margin: 0; }
+footer strong { color: var(--fg); font-weight: 600; }
+
+@media (max-width: 860px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .wrap { padding-block: 28px 48px; gap: 24px; }
+  .stat { padding: 14px 16px; }
+  .stat b { font-size: 20px; }
+  .filters .search { flex-basis: 100%; }
+  .filters .pick { flex: 1 1 0; }
+  .filters .pick select { width: 100%; }
+  .csv { flex: 1 1 100%; justify-content: center; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .body { padding: 10px 10px 12px; gap: 4px; }
+  .name { font-size: 14px; }
+  .price { font-size: 16px; }
+  .price small { display: block; margin: 0; font-size: 12px; }
+  .buy { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
 </style>
 </head>
 <body>
+<div class="sample" id="sample" role="note" hidden><b>예시 데이터입니다. 실제 여성기업 여부가 아닙니다.</b> 상품 정보는 고향사랑e음의 실제 상품이지만, 업체명과 확인서 정보는 화면 확인용 가짜 값입니다.</div>
 <div class="wrap">
-  <header>
-    <div class="eyebrow">고향사랑기부제 답례품</div>
-    <h1>여성기업이 만드는 고향사랑 답례품</h1>
-    <p>고향사랑e음에 등록된 답례품 가운데, 판매 업체가 유효한 여성기업확인서를 가진 상품만 모았습니다. 업체의 사업자등록번호를 공공구매종합정보망 여성기업확인 정보와 대조해 골라냈습니다.</p>
-  </header>
+  <section class="intro">
+    <header>
+      <p class="eyebrow">고향사랑기부제 답례품</p>
+      <h1>여성기업이 만드는 고향사랑 답례품</h1>
+      <p>고향사랑e음에 등록된 답례품 가운데, 판매 업체가 유효한 여성기업확인서를 가진 상품만 모았습니다. 업체의 사업자등록번호를 공공구매종합정보망 여성기업확인 정보와 대조해 골라냈습니다.</p>
+    </header>
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">답례품 받는 방법</h2>
+      <ol>
+        <li>아래에서 상품을 고르고 기부하고 받기를 누릅니다.</li>
+        <li>고향사랑e음 상세 페이지가 새 탭으로 열리면 로그인합니다.</li>
+        <li>로그인 후 고향사랑e음에서 기부하면 답례품을 받습니다.</li>
+      </ol>
+    </section>
+  </section>
 
   <section class="stats" aria-label="요약">
     <div class="stat"><b id="s-items">-</b><span>여성기업 답례품</span></div>
     <div class="stat"><b id="s-women">-</b><span>여성기업 판매 업체</span></div>
-    <div class="stat"><b id="s-checked">-</b><span id="s-checked-label">확인한 판매 업체</span><div class="progress"><i id="s-bar" style="width:0"></i></div></div>
+    <div class="stat"><b id="s-checked">-</b><span>확인한 판매 업체</span><div class="progress"><i id="s-bar" style="width:0"></i></div></div>
     <div class="stat"><b id="s-date">-</b><span>확인서 유효 기준일</span></div>
   </section>
 
-  <section class="filters" aria-label="필터">
-    <label for="q">상품명·업체명 검색<input id="q" type="search" placeholder="예: 김치, 한과"></label>
-    <label for="sido">지역<select id="sido"><option value="">전체</option></select></label>
-    <label for="group">분류<select id="group"><option value="">전체</option></select></label>
-    <a class="btn" href="women_business_items.csv">CSV 내려받기</a>
-    <span class="count" id="count"></span>
+  <section aria-label="상품 목록" style="display:grid; gap:20px">
+    <div class="filters">
+      <label class="search" for="q">상품명·업체명 검색<input id="q" type="search" placeholder="예: 김치, 한우"></label>
+      <label class="pick" for="sido">지역<select id="sido"><option value="">전체</option></select></label>
+      <label class="pick" for="group">분류<select id="group"><option value="">전체</option></select></label>
+      <a class="csv" href="women_business_items.csv" download>CSV 내려받기</a>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty">목록을 불러오는 중입니다.</p>
+    <div class="more-box"><button class="more" id="more" type="button" hidden>더 보기</button></div>
   </section>
 
-  <div class="table-box">
-    <table>
-      <thead><tr><th>상품</th><th>지자체</th><th>분류</th><th style="text-align:right">기부금액</th><th>업체</th><th>여성기업확인서</th></tr></thead>
-      <tbody id="tbody"><tr><td colspan="6" class="empty">목록을 불러오는 중입니다.</td></tr></tbody>
-    </table>
-  </div>
-
   <footer>
-    <p>답례품 정보: 고향사랑e음(ilovegohyang.go.kr). 여성기업 여부: 공공데이터포털의 주식회사한국중소벤처기업유통원 공공구매종합정보망 인증서 정보 제공 서비스(여성기업확인 상세조회).</p>
-    <p>공공구매종합정보망에 여성기업확인서가 등록된 업체만 포함됩니다. 여성이 운영하더라도 확인서를 받지 않은 업체는 빠져 있습니다. 판매 업체 확인이 아직 끝나지 않은 동안에는 목록이 계속 늘어납니다.</p>
+    <p><strong>출처</strong> 답례품 정보: 고향사랑e음(ilovegohyang.go.kr). 여성기업 여부: 공공데이터포털의 주식회사한국중소벤처기업유통원 공공구매종합정보망 인증서 정보 제공 서비스(여성기업확인 상세조회).</p>
+    <p><strong>한계</strong> 공공구매종합정보망에 여성기업확인서가 등록된 업체만 포함됩니다. 여성이 운영하더라도 확인서를 받지 않은 업체는 빠져 있습니다. 판매 업체 확인이 아직 끝나지 않은 동안에는 목록이 계속 늘어납니다.</p>
+    <p>기부와 답례품 주문은 모두 고향사랑e음에서 이루어지며, 이 페이지는 상품을 찾아 보는 용도입니다.</p>
   </footer>
 </div>
 <script>
-const fmt = n => n.toLocaleString("ko-KR");
+const PAGE = 24;
+const fmt = n => Number(n).toLocaleString("ko-KR");
 const ymd = s => s ? `${s.slice(0,4)}.${s.slice(4,6)}.${s.slice(6,8)}` : "";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let rows = [];
+// 상품명 앞의 "[경남 산청군]" 같은 지역 머리표는 카드 위 지자체 줄과 겹치므로 화면에서만 뗀다.
+const title = s => String(s ?? "").replace(/^\s*\[[^\]]*\]\s*/, "").trim() || String(s ?? "");
+const $ = id => document.getElementById(id);
+const ARROW = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+let rows = [], list = [], shown = 0;
+
+function card(r) {
+  const img = r.이미지
+    ? `<img src="${esc(r.이미지)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none'); this.remove()">`
+    : "";
+  return `<li class="card">
+    <div class="thumb${r.이미지 ? "" : " none"}">${img}${r.분류 ? `<span class="chip">${esc(r.분류)}</span>` : ""}</div>
+    <div class="body">
+      <p class="place">${esc(r.지자체)}</p>
+      <h3 class="name" title="${esc(r.상품명)}">${esc(title(r.상품명))}</h3>
+      <p class="price">${fmt(r.기부금액)}원<small>기부</small></p>
+      <p class="seller"><b>${esc(r.업체명)}</b> · ${esc(r.사업자등록번호)}<br>여성기업확인서 ~${ymd(r.확인서유효만료)}${r.인증기관 ? ` (${esc(r.인증기관)})` : ""}</p>
+      <a class="buy" href="${esc(r.상품링크)}" target="_blank" rel="noopener"
+         aria-label="${esc(title(r.상품명))}, 고향사랑e음에서 기부하고 받기 (새 탭)">기부하고 받기${ARROW}</a>
+    </div>
+  </li>`;
+}
+
+function more() {
+  $("grid").insertAdjacentHTML("beforeend", list.slice(shown, shown + PAGE).map(card).join(""));
+  shown = Math.min(shown + PAGE, list.length);
+  $("more").hidden = shown >= list.length;
+  $("more").textContent = `더 보기 (${fmt(list.length - shown)}개 남음)`;
+  $("count").innerHTML = `<b>${fmt(list.length)}개</b> 상품 중 ${fmt(shown)}개 표시`;
+}
 
 function render() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const sido = document.getElementById("sido").value;
-  const group = document.getElementById("group").value;
-  const list = rows.filter(r =>
+  const q = $("q").value.trim().toLowerCase();
+  const sido = $("sido").value;
+  const group = $("group").value;
+  list = rows.filter(r =>
     (!q || (r.상품명 + " " + r.업체명).toLowerCase().includes(q)) &&
     (!sido || r.지자체.startsWith(sido)) &&
     (!group || r.분류 === group));
-  document.getElementById("count").textContent = `${fmt(list.length)}개 상품`;
-  const tb = document.getElementById("tbody");
-  if (!list.length) {
-    tb.innerHTML = `<tr><td colspan="6" class="empty">${rows.length ? "조건에 맞는 상품이 없습니다. 검색어나 필터를 바꿔 보세요." : "아직 확인된 여성기업 답례품이 없습니다."}</td></tr>`;
-    return;
-  }
-  tb.innerHTML = list.map(r => `<tr>
-    <td><a href="${esc(r.상품링크)}" target="_blank" rel="noopener">${esc(r.상품명)}</a></td>
-    <td>${esc(r.지자체)}</td>
-    <td>${r.분류 ? `<span class="chip">${esc(r.분류)}</span>` : ""}</td>
-    <td class="num">${fmt(r.기부금액)}원</td>
-    <td>${esc(r.업체명)}<span class="sub">${esc(r.사업자등록번호)}</span></td>
-    <td>${esc(r.인증기관)}<span class="sub">${ymd(r.확인서유효시작)} ~ ${ymd(r.확인서유효만료)}</span></td>
-  </tr>`).join("");
+  $("grid").innerHTML = "";
+  shown = 0;
+  $("empty").hidden = list.length > 0;
+  $("empty").textContent = rows.length ? "조건에 맞는 상품이 없습니다. 검색어나 필터를 바꿔 보세요." : "아직 확인된 여성기업 답례품이 없습니다.";
+  more();
 }
 
 fetch("data.json").then(r => r.json()).then(d => {
   rows = d.rows;
   const m = d.meta;
-  document.getElementById("s-items").textContent = fmt(rows.length);
-  document.getElementById("s-women").textContent = fmt(m.womenSellers);
-  document.getElementById("s-checked").textContent = `${fmt(m.checkedSellers)} / ${fmt(m.totalSellers)}`;
-  document.getElementById("s-bar").style.width = `${(m.checkedSellers / m.totalSellers * 100).toFixed(1)}%`;
-  document.getElementById("s-date").textContent = ymd(m.stdrDate);
-  const opts = (id, vals) => document.getElementById(id).insertAdjacentHTML("beforeend",
-    [...new Set(vals)].filter(Boolean).sort().map(v => `<option>${esc(v)}</option>`).join(""));
+  $("sample").hidden = !m.sample;
+  $("s-items").textContent = fmt(rows.length);
+  $("s-women").textContent = fmt(m.womenSellers);
+  $("s-checked").textContent = `${fmt(m.checkedSellers)} / ${fmt(m.totalSellers)}`;
+  $("s-bar").style.width = `${m.totalSellers ? (m.checkedSellers / m.totalSellers * 100).toFixed(1) : 0}%`;
+  $("s-date").textContent = ymd(m.stdrDate);
+  const opts = (id, vals) => $(id).insertAdjacentHTML("beforeend",
+    [...new Set(vals)].filter(Boolean).sort((a, b) => a.localeCompare(b, "ko")).map(v => `<option>${esc(v)}</option>`).join(""));
   opts("sido", rows.map(r => r.지자체.split(" ")[0]));
   opts("group", rows.map(r => r.분류));
   render();
 }).catch(() => {
-  document.getElementById("tbody").innerHTML = `<tr><td colspan="6" class="empty">목록 파일을 불러오지 못했습니다. 페이지를 새로고침해 주세요.</td></tr>`;
+  $("empty").hidden = false;
+  $("empty").textContent = "목록 파일을 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
 });
-["q", "sido", "group"].forEach(id => document.getElementById(id).addEventListener("input", render));
+["q", "sido", "group"].forEach(id => $(id).addEventListener("input", render));
+$("more").addEventListener("click", more);
 </script>
 </body>
 </html>
