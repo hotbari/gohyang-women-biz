@@ -1,5 +1,7 @@
-"""고향사랑e음 답례품 전체 목록 + 상품별 판매자 사업자번호 수집.
-개인 연락처(담당자명, 휴대폰, 이메일)는 저장하지 않는다."""
+"""고향사랑e음 답례품 전체 목록 + 상품별 판매자 사업자번호·분류 수집.
+개인 연락처(담당자명, 휴대폰, 이메일)는 저장하지 않는다.
+사용: python3 -I crawl.py <data_dir> [--refresh <data.json>]
+--refresh를 주면 그 data.json에 있는 상품만 상세를 다시 받아 details.jsonl의 해당 행을 바꾼다."""
 import json, os, ssl, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -38,8 +40,6 @@ det_path = os.path.join(OUT, "details.jsonl")
 done = set()
 if os.path.exists(det_path):
     done = {json.loads(l)["code"] for l in open(det_path)}
-todo = [it["itemUserCode"] for it in items if it["itemUserCode"] not in done]
-print("details todo", len(todo), flush=True)
 
 
 def fetch(code):
@@ -49,6 +49,8 @@ def fetch(code):
         return {"code": code, "error": str(e)}
     s = d.get("seller") or {}
     bc = (d.get("breadcrumbs") or [{}])[0]
+    # 몰 사이드바의 대분류(groupName) 아래 하위 분류는 breadcrumbCategories의 첫 단계다(/api/category의 categories와 같음).
+    sub = (bc.get("breadcrumbCategories") or [{}])[0]
     time.sleep(0.25)
     return {
         "code": code,
@@ -57,7 +59,28 @@ def fetch(code):
         "representativeName": s.get("representativeName"),
         "businessNumber": s.get("businessNumber"),
         "groupName": bc.get("groupName"),
+        "categoryName": sub.get("categoryName"),
     }
+
+
+if len(sys.argv) > 3 and sys.argv[2] == "--refresh":
+    codes = sorted({r["상품코드"] for r in json.load(open(sys.argv[3]))["rows"]})
+    print("details refresh", len(codes), flush=True)
+    # 일시 오류면 기존 행을 두고, 몰에서 내려간 상품(400 BAD_REQUEST_NO_ITEM)은 오류 행으로 바꿔 목록에서 빠지게 한다.
+    with ThreadPoolExecutor(4) as ex:
+        new = {row["code"]: row for row in ex.map(fetch, codes)
+               if "error" not in row or "HTTP Error 400" in row["error"]}
+    gone = [c for c, row in new.items() if "error" in row]
+    print("refreshed", len(new) - len(gone), "gone", gone, "failed", len(codes) - len(new), flush=True)
+    rows = [json.loads(l) for l in open(det_path)]
+    with open(det_path + ".tmp", "w") as f:
+        for row in rows:
+            f.write(json.dumps(new.get(row["code"], row), ensure_ascii=False) + "\n")
+    os.replace(det_path + ".tmp", det_path)
+    sys.exit()
+
+todo = [it["itemUserCode"] for it in items if it["itemUserCode"] not in done]
+print("details todo", len(todo), flush=True)
 
 
 with open(det_path, "a") as f, ThreadPoolExecutor(4) as ex:
