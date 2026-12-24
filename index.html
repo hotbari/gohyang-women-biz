@@ -531,7 +531,8 @@ function render() {
   more();
 }
 
-fetch("data.json").then(r => r.json()).then(d => {
+// GitHub Pages가 모든 파일을 10분 캐시하므로, 데이터는 매번 서버에 바뀌었는지 확인한다(안 바뀌면 304로 짧게 끝남).
+fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   rows = d.rows;
   rows.forEach((r, i) => r._i = i);
   const m = d.meta;
