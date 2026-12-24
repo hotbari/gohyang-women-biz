@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>여성기업 고향사랑 답례품</title>
 <meta name="description" content="고향사랑e음 답례품 중 여성기업확인서를 보유한 업체의 상품 목록">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@800&display=swap">
@@ -59,7 +62,9 @@ a { color: var(--accent); }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 48px; align-items: end; }
 header { display: grid; gap: 12px; }
-.eyebrow { font-size: 13px; letter-spacing: .06em; color: var(--accent); font-weight: 600; margin: 0; }
+.eyebrow { font-size: 13px; letter-spacing: .06em; color: var(--accent); font-weight: 600; margin: 0; display: flex; align-items: flex-end; gap: 8px; }
+/* 연멩이 픽셀 캐릭터: 정수 배율로만 키우고 흐리지 않게 그린다. */
+.mascot { display: block; flex: none; image-rendering: pixelated; }
 h1 { font: 800 clamp(28px, 5vw, 44px)/1.22 var(--display); margin: 0; text-wrap: balance; }
 header p { margin: 0; color: var(--muted); max-width: 60ch; }
 .how { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
@@ -72,7 +77,7 @@ header p { margin: 0; color: var(--muted); max-width: 60ch; }
 }
 
 .notice { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
-.notice h2 { font-size: 17px; margin: 0; line-height: 1.4; }
+.notice h2 { font-size: 17px; margin: 0; line-height: 1.4; display: flex; align-items: center; gap: 10px; }
 .notice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
 .note { display: grid; gap: 8px; align-content: start; padding: 4px 22px; font-size: 14px; }
 .note:first-child { padding-left: 0; }
@@ -196,7 +201,7 @@ dialog {
 dialog::backdrop { background: rgb(0 0 0 / .45); }
 .dlg { display: grid; gap: 16px; padding: 22px 22px 20px; }
 .dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-.dlg h2 { font-size: 18px; margin: 0; line-height: 1.4; }
+.dlg h2 { font-size: 18px; margin: 0; line-height: 1.4; display: flex; align-items: center; gap: 10px; }
 .dlg h3 { font-size: 14px; margin: 0 0 6px; }
 .dlg p { margin: 0; font-size: 14px; color: var(--muted); }
 .dlg .close, .f-close {
@@ -213,7 +218,10 @@ dialog::backdrop { background: rgb(0 0 0 / .45); }
 }
 .buy:hover { background: var(--accent-hover); }
 .buy svg { flex: none; }
-.empty { padding: 48px 16px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+.empty { padding: 40px 16px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; display: grid; justify-items: center; gap: 14px; }
+.empty[hidden] { display: none; }
+.empty p { margin: 0; }
+.made { display: flex; align-items: center; gap: 10px; }
 .more-box { display: flex; justify-content: center; }
 .more {
   font: inherit; font-weight: 600; color: var(--accent); background: var(--surface);
@@ -274,7 +282,7 @@ footer strong { color: var(--fg); font-weight: 600; }
 <div class="wrap">
   <section class="intro">
     <header>
-      <p class="eyebrow">고향사랑기부제 답례품</p>
+      <p class="eyebrow"><img class="mascot" src="assets/mascot-sparkle.svg" width="36" height="28" alt="">고향사랑기부제 답례품</p>
       <h1>여성기업이 만드는 고향사랑 답례품</h1>
       <p>고향사랑e음에 등록된 답례품 가운데, 판매 업체가 유효한 여성기업확인서를 가진 상품만 모았습니다. 업체의 사업자등록번호를 공공구매종합정보망 여성기업확인 정보와 대조해 골라냈습니다.</p>
     </header>
@@ -289,7 +297,7 @@ footer strong { color: var(--fg); font-weight: 600; }
   </section>
 
   <section class="notice" aria-labelledby="notice-title">
-    <h2 id="notice-title">여성기업확인서와 이 서비스의 확인 방법</h2>
+    <h2 id="notice-title"><img class="mascot" src="assets/mascot-book.svg" width="42" height="27" alt="">여성기업확인서와 이 서비스의 확인 방법</h2>
     <div class="notice-grid">
       <div class="note">
         <h3>여성기업확인서란</h3>
@@ -349,7 +357,7 @@ footer strong { color: var(--fg); font-weight: 600; }
         <p class="count" id="count" aria-live="polite"></p>
       </div>
       <ul class="grid" id="grid"></ul>
-      <p class="empty" id="empty">목록을 불러오는 중입니다.</p>
+      <div class="empty" id="empty"><img class="mascot" id="empty-img" src="assets/mascot-loading.svg" width="70" height="45" alt=""><p id="empty-msg">목록을 불러오는 중입니다.</p></div>
       <div class="more-box"><button class="more" id="more" type="button" hidden>더 보기</button></div>
     </div>
   </section>
@@ -358,12 +366,13 @@ footer strong { color: var(--fg); font-weight: 600; }
     <p><strong>출처</strong> 답례품 정보: 고향사랑e음(ilovegohyang.go.kr). 여성기업 여부: 공공데이터포털의 주식회사한국중소벤처기업유통원 공공구매종합정보망 인증서 정보 제공 서비스(여성기업확인 상세조회).</p>
     <p><strong>한계</strong> 공공구매종합정보망에 여성기업확인서가 등록된 업체만 포함됩니다. 여성이 운영하더라도 확인서를 받지 않은 업체는 빠져 있습니다. 목록은 위의 확인서 유효 기준일을 기준으로 합니다. 그 뒤에 만료되거나 새로 발급된 확인서는 반영되어 있지 않을 수 있습니다.</p>
     <p>기부와 답례품 주문은 모두 고향사랑e음에서 이루어지며, 이 페이지는 상품을 찾아 보는 용도입니다.</p>
+    <p class="made"><img class="mascot" src="assets/mascot-base.svg" width="28" height="18" alt="">연멩이가 공공데이터로 확인했어요.</p>
   </footer>
 </div>
 <dialog id="info" aria-labelledby="info-title">
   <div class="dlg">
     <div class="dlg-head">
-      <h2 id="info-title">공공API 확인 정보</h2>
+      <h2 id="info-title"><img class="mascot" src="assets/mascot-heart.svg" width="38" height="28" alt="">공공API 확인 정보</h2>
       <button class="close" type="button" id="info-close" aria-label="닫기">×</button>
     </div>
     <section>
@@ -487,6 +496,14 @@ function picked(sel, key) {
   return on.length && on.length < all.length ? new Set(on.map(b => b.dataset[key])) : null;
 }
 
+// 결과 없음·오류 상태에는 잠자는 연멩이를 보여 준다(처음 불러오는 동안은 깜빡이는 연멩이).
+function setEmpty(kind, msg) {
+  $("empty-img").src = `assets/mascot-${kind}.svg`;
+  $("empty-img").width = kind === "sleep" ? 105 : 70;
+  $("empty-img").height = kind === "sleep" ? 70 : 45;
+  $("empty-msg").textContent = msg;
+}
+
 function render() {
   const q = $("q").value.trim().toLowerCase();
   const sido = $("sido").value;
@@ -510,7 +527,7 @@ function render() {
   $("grid").innerHTML = "";
   shown = 0;
   $("empty").hidden = list.length > 0;
-  $("empty").textContent = rows.length ? "조건에 맞는 상품이 없습니다. 검색어나 필터를 바꿔 보세요." : "아직 확인된 여성기업 답례품이 없습니다.";
+  setEmpty("sleep", rows.length ? "조건에 맞는 상품이 없습니다. 검색어나 필터를 바꿔 보세요." : "아직 확인된 여성기업 답례품이 없습니다.");
   more();
 }
 
@@ -532,7 +549,7 @@ fetch("data.json").then(r => r.json()).then(d => {
   render();
 }).catch(() => {
   $("empty").hidden = false;
-  $("empty").textContent = "목록 파일을 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
+  setEmpty("sleep", "목록 파일을 불러오지 못했습니다. 페이지를 새로고침해 주세요.");
 });
 ["q", "sido", "sort"].forEach(id => $(id).addEventListener("input", render));
 $("fpanel").addEventListener("change", e => {
